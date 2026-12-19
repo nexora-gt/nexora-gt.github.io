@@ -3,6 +3,8 @@ title: リレーサーバーを建てる
 description: Nexora Relay（np-relay/1）の起動、設定、Nexora インスタンスの登録、トークンローテーション、管理ダッシュボード、Cloudflare Tunnel での公開。
 ---
 
+**公式リレー:** [https://nexora-relay.studio-nosa.live/](https://nexora-relay.studio-nosa.live/)
+
 **Nexora Relay**（`Nexora-relay-public`、プロトコル `np-relay/1`）は、公開ポートを持たない Nexora インスタンス同士を接続するための軽量な中継サーバーです。各インスタンスはリレーへ外向きに長いポーリング接続を張り、元の HTTP リクエスト（メソッド・パス・ヘッダー・本文）をトンネルで交換します。
 
 > リレーは**信頼しないトランスポート**です。NP/1 のインスタンス署名・アクター署名・リプレイ防止・ローカル認可は、受信側の Nexora インスタンスが直接連合と同じように検証します。リレー事業者は転送中のヘッダーと本文（プライベートリポジトリのイベントを含む）を読めるため、プライベートリポジトリには信頼できるリレー（または自前のリレー）を使ってください。
@@ -147,6 +149,8 @@ docker compose restart nexora
 ```
 
 ### 4. 再起動して確認する
+
+管理画面（**Instance administration → Relay** / `GET /api/v1/admin/relay`）からも設定できます。リレー URL と登録トークンを入力して「登録して接続」を押すと、インスタンス登録・トークンの暗号化保存・即時接続が行われます。既存のインスタンストークンを設定する、トークンをローテーションする、リレー接続を解除する操作にも対応しています。設定は DB（`instance_relay_settings`）に保存され、再起動後も維持されます。
 
 Nexora を再起動すると、バックグラウンドでリレーの `/relay/v1/connect` を長いポーリングし始めます。
 

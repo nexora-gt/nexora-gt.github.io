@@ -9,6 +9,11 @@ Independent instances. Connected developers. Open collaboration.
 
 Nexora は、誰でも自分のインスタンスを持てる軽量な分散型 Git Forge です。このドキュメントでは、Nexora 本体と Nexora Relay を「とりあえず動かす」ところから、公開・運用・バックアップまでを扱います。
 
+## 公式サービス
+
+- [Nexora 公式インスタンス](https://nexora.studio-nosa.live/) — Nexora プロジェクトが運営する公式インスタンス
+- [Nexora Relay（公式）](https://nexora-relay.studio-nosa.live/) — Nexora プロジェクトが運営する公式の `np-relay/1` リレーサーバー
+
 ## はじめての方
 
 - [Nexora とは](/docs/overview/) — 特徴と構成、必要なもの

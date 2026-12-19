@@ -415,6 +415,24 @@ section {
   font-size: 0.9rem;
 }
 
+.official-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.official-card .eyebrow {
+  font-size: 0.68rem;
+}
+
+.official-card .official-url {
+  margin: 0.75rem 0 0;
+}
+
+.official-card .btn {
+  margin-top: 0.9rem;
+}
+
 .card-icon {
   width: 34px;
   height: 34px;

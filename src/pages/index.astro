@@ -32,6 +32,7 @@ import logo from '../assets/logo.svg';
           <a href="#features">特徴</a>
           <a href="#architecture">構成</a>
           <a href="#start">はじめる</a>
+          <a href="#official">公式サービス</a>
           <a href="/docs/">ドキュメント</a>
           <a class="nav-cta" href="/docs/quickstart/">クイックスタート</a>
         </nav>
@@ -62,6 +63,7 @@ import logo from '../assets/logo.svg';
             <div class="buttons">
               <a class="btn primary" href="/docs/quickstart/">クイックスタート</a>
               <a class="btn ghost" href="/docs/">ドキュメントを読む</a>
+              <a class="btn ghost" href="https://nexora.studio-nosa.live/" target="_blank" rel="noreferrer">公式 Nexora ↗</a>
             </div>
             <div class="facts">
               <span><i class="dot"></i>単一 Go バイナリ</span>
@@ -275,6 +277,37 @@ go run ./cmd/nexora-relay --config configs/relay.example.json</code></pre>
           </div>
         </section>
 
+        <section id="official" aria-labelledby="official-title">
+          <div class="section-head">
+            <span class="eyebrow">Official</span>
+            <h2 id="official-title">公式運営サービス</h2>
+            <p>
+              Nexora プロジェクトが運営する公式インスタンスとリレーサーバーです。
+              自分で建てる前に、まずここから試すこともできます。
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card official-card">
+              <span class="eyebrow">Official Instance</span>
+              <h3>Nexora 公式インスタンス</h3>
+              <p>
+                Nexora プロジェクトの公式インスタンス。アカウントを登録してリポジトリや Issue、Pull Request を作成できます。
+              </p>
+              <p class="official-url"><code>nexora.studio-nosa.live</code></p>
+              <a class="btn primary" href="https://nexora.studio-nosa.live/" target="_blank" rel="noreferrer">Nexora を開く ↗</a>
+            </article>
+            <article class="card official-card">
+              <span class="eyebrow">Official Relay</span>
+              <h3>Nexora Relay（公式）</h3>
+              <p>
+                Nexora 公式の <code>np-relay/1</code> リレーサーバー。NAT 越しの連合や Cloudflare Tunnel 環境から接続できます。
+              </p>
+              <p class="official-url"><code>nexora-relay.studio-nosa.live</code></p>
+              <a class="btn primary" href="https://nexora-relay.studio-nosa.live/" target="_blank" rel="noreferrer">リレーを開く ↗</a>
+            </article>
+          </div>
+        </section>
+
         <section aria-label="ドキュメントへの案内">
           <div class="cta">
             <div>
@@ -299,6 +332,8 @@ go run ./cmd/nexora-relay --config configs/relay.example.json</code></pre>
           <strong>NEXORA</strong> — Together, Independently. · THE OPEN FORGE. · AGPL-3.0-or-later
         </div>
         <div class="footer-links">
+          <a href="https://nexora.studio-nosa.live/" target="_blank" rel="noreferrer">公式 Nexora ↗</a>
+          <a href="https://nexora-relay.studio-nosa.live/" target="_blank" rel="noreferrer">公式 Relay ↗</a>
           <a href="/docs/">Docs</a>
           <a href="/docs/quickstart/">Quickstart</a>
           <a href="/docs/relay/">Relay</a>

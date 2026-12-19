@@ -57,6 +57,13 @@ export default defineConfig({
             { label: '開発・コントリビュート', slug: 'docs/development' },
           ],
         },
+        {
+          label: '公式サービス',
+          items: [
+            { label: 'Nexora 公式インスタンス ↗', link: 'https://nexora.studio-nosa.live/' },
+            { label: 'Nexora Relay（公式）↗', link: 'https://nexora-relay.studio-nosa.live/' },
+          ],
+        },
       ],
     }),
   ],
