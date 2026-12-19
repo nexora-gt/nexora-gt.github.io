@@ -11,8 +11,10 @@ Nexora は、誰でも自分のインスタンスを持てる軽量な分散型 
 
 ## 公式サービス
 
-- [Nexora 公式インスタンス](https://nexora.studio-nosa.live/) — Nexora プロジェクトが運営する公式インスタンス
+- [Nexora 公式インスタンス](https://nexora.studio-nosa.live/) — Nexora プロジェクトが運営する公式インスタンス（現在開発中のため、常時起動していません）
 - [Nexora Relay（公式）](https://nexora-relay.studio-nosa.live/) — Nexora プロジェクトが運営する公式の `np-relay/1` リレーサーバー
+
+> **注意:** Nexora 公式インスタンスは現在開発中のため、常時起動していません。予告なく停止・再開することがあります。
 
 ## はじめての方
 

@@ -6,6 +6,7 @@ description: Docker またはネイティブ環境で Nexora とリレーを最�
 ここでは最短で Nexora を起動し、リポジトリを作って Git で push するところまでを説明します。細かい設定や本番運用は各ページを参照してください。
 
 > まず公式インスタンスを試す場合は [Nexora 公式インスタンス](https://nexora.studio-nosa.live/) を、公式リレーは [Nexora Relay（公式）](https://nexora-relay.studio-nosa.live/) を開いてください。
+> Nexora 公式インスタンスは現在開発中のため、常時起動していません。予告なく停止・再開することがあります。
 
 ## 1. Nexora を起動する
 
