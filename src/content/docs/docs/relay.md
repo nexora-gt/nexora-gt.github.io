@@ -198,6 +198,9 @@ curl -sS -X POST https://relay.example/relay/v1/instances/rotate-token \
 | `POST` | `/relay/v1/tunnel/request` | 送信側トークン | 登録済みターゲットへ HTTP リクエストを転送し応答を待つ |
 | `POST` | `/relay/v1/connect` | 受信側トークン | 自分宛てのリクエストを長いポーリングで受け取る |
 | `POST` | `/relay/v1/tunnel/response` | 受信側トークン | ターゲットが処理した HTTP 応答を返す |
+| `GET` | `/relay/v1/admin/overview` | `admin_token` | テレメトリ・トンネル統計・インスタンス一覧 |
+| `PATCH` | `/relay/v1/admin/instances/{id}` | `admin_token` | インスタンスの無効化 / 有効化 |
+| `DELETE` | `/relay/v1/admin/instances/{id}` | `admin_token` | インスタンスの削除（トークン失効） |
 | `GET` | `/relay/v1/admin/overview` | `admin_token` | 管理用メトリクス JSON |
 
 ### セキュリティ境界

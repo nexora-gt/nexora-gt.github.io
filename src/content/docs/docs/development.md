@@ -87,7 +87,7 @@ go test -count=1 -tags=integration ./tests -v
 - コア Forge（リポジトリ、Git push、Issue、PR、マージ）
 - 公開・プライベート連合、鍵ローテーション、リプレイ / 改ざん / ブロック
 - リレー経由の連合
-- LFS（実 `git lfs` クライアント）、SSH、Webhooks、リリース、通知、パスキーなど
+- LFS（実 `git lfs` クライアント、lock / unlock を含む）、ブランチ・ラベル管理、SSH、Webhooks、リリース、通知、パスキーなど
 
 ### クイックスタートスクリプトのビルド確認
 

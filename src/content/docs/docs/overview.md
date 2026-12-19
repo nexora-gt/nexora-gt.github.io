@@ -54,6 +54,14 @@ Docker と `make` は必須ではありません。
 - Go 1.27 以上、または Docker
 - PostgreSQL は不要です
 
+## 主な機能
+
+- **Git / リポジトリ**: Smart HTTP、SSH Git、ブランチの作成・削除、タグ、フォーク（alternates）、アーカイブ、Git LFS（Batch API + ファイルロック `git lfs lock/unlock`）
+- **コラボレーション**: Issue（テンプレート、マイルストーン、ラベル管理、担当者）、Pull Request（レビュー、マージ / squash / rebase、ドラフト、自動マージ、マージキュー、CODEOWNERS、必須チェック、保護ブランチ / タグ）、Wiki、Snippets、Releases + アセット
+- **発見・通知**: Explore / グローバル検索 / コード検索、スター、トピック、通知センター、Webhooks、メール通知
+- **アカウント**: Argon2id、セッション + CSRF、スコープ付き PAT、パスキー、TOTP、メール確認、パスワードリセット
+- **連合 / 運用**: NP/1（公開・プライベート連合、グラント、鍵ローテーション）、Nexora Relay（np-relay/1）、管理コンソール、監査ログ、Cloudflare Tunnel 対応
+
 ## 最初に知っておくべき前提
 
 - **`external_url` は公開オリジンに固定**してください。Actor URI、リポジトリ URI、インスタンス鍵 ID、WebAuthn の RP ID、clone URL はすべて `external_url` から作られます。後から変更すると既存データと鍵の整合性が壊れます。
