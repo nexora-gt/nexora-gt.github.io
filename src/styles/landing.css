@@ -73,8 +73,8 @@ pre {
   gap: 0.65rem;
   text-decoration: none;
   font-weight: 800;
-  font-size: 1.08rem;
-  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
 }
 
 .brand img {
@@ -133,15 +133,54 @@ pre {
   border-radius: 999px;
 }
 
+.hero-brand {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.42em;
+  color: var(--accent-2);
+  margin-bottom: 0.75rem;
+}
+
 .hero h1 {
-  margin: 1rem 0 0.8rem;
-  font-size: clamp(2.35rem, 5vw, 4rem);
-  line-height: 1.14;
-  letter-spacing: -0.03em;
-  background: linear-gradient(120deg, #f8fafc 20%, #99f6e4 62%, #7dd3fc 100%);
+  margin: 1rem 0 1.15rem;
+  font-size: clamp(2.6rem, 5.6vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text);
+}
+
+.hero h1 .grad {
+  background: linear-gradient(120deg, #f8fafc 8%, #99f6e4 58%, #7dd3fc 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.concept-block {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.08), transparent 80%);
+  border-radius: 0 10px 10px 0;
+  max-width: 34rem;
+}
+
+.concept-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.concept {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  color: #d7e4f8;
 }
 
 .lead {

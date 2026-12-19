@@ -9,12 +9,12 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'Nexora',
+      title: 'NEXORA',
       description:
-        '分散型 Git Forge — 自インスタンスの自律性を守りながら、NP/1 でリポジトリ・Issue・PR を連合する。',
+        'Together, Independently. — THE OPEN FORGE. Independent instances. Connected developers. Open collaboration.',
       logo: {
         src: './src/assets/logo.svg',
-        alt: 'Nexora',
+        alt: 'NEXORA',
       },
       favicon: '/favicon.svg',
       defaultLocale: 'root',

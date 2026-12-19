@@ -8,25 +8,25 @@ import logo from '../assets/logo.svg';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nexora — 分散型 Git Forge</title>
+    <title>NEXORA — Together, Independently. | THE OPEN FORGE.</title>
     <meta
       name="description"
-      content="Nexora は軽量で分散型の Git Forge。自インスタンスの自律性を守ったまま、NP/1 でリポジトリ・Issue・PR を連合します。"
+      content="NEXORA — Together, Independently. THE OPEN FORGE. Independent instances. Connected developers. Open collaboration. 軽量で分散型の Git Forge、NP/1。"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:title" content="Nexora — 分散型 Git Forge" />
+    <meta property="og:title" content="NEXORA — Together, Independently." />
     <meta
       property="og:description"
-      content="自インスタンスの自律性を守りながら、NP/1 でつながる Git ホスティング。"
+      content="THE OPEN FORGE. Independent instances. Connected developers. Open collaboration."
     />
     <meta property="og:type" content="website" />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Nexora ホーム">
+        <a class="brand" href="/" aria-label="NEXORA ホーム">
           <img src={logo.src} alt="" width="32" height="32" />
-          <span>Nexora</span>
+          <span>NEXORA</span>
         </a>
         <nav class="nav" aria-label="メインナビゲーション">
           <a href="#features">特徴</a>
@@ -42,8 +42,17 @@ import logo from '../assets/logo.svg';
       <div class="wrap">
         <section class="hero" aria-labelledby="hero-title">
           <div>
-            <span class="eyebrow">Nexora Protocol · NP/1</span>
-            <h1 id="hero-title">Git を、<br />自分の手に。</h1>
+            <div class="hero-brand">NEXORA</div>
+            <span class="eyebrow">THE OPEN FORGE.</span>
+            <h1 id="hero-title">Together,<br /><span class="grad">Independently.</span></h1>
+            <div class="concept-block">
+              <span class="concept-label">CONCEPT</span>
+              <p class="concept">
+                Independent instances.<br />
+                Connected developers.<br />
+                Open collaboration.
+              </p>
+            </div>
             <p class="lead">
               Nexora は軽量で分散型の <strong>Git Forge</strong>。
               個人でも組織でも自分のインスタンスを持ち、
@@ -126,8 +135,8 @@ go run ./cmd/nexora-relay --config configs/relay.example.json</code></pre>
 
         <section id="features" aria-labelledby="features-title">
           <div class="section-head">
-            <span class="eyebrow">Design</span>
-            <h2 id="features-title">中央集権に依存しない、けれど安全に。</h2>
+            <span class="eyebrow">THE OPEN FORGE.</span>
+            <h2 id="features-title">Independent instances. Connected developers. Open collaboration.</h2>
             <p>
               Nexora は「連合してもローカルの自律性を失わない」ことを最優先に設計されています。
               真正性（送信元の真正性）と認可（操作の許可）は、常に別々に検証されます。
@@ -287,7 +296,7 @@ go run ./cmd/nexora-relay --config configs/relay.example.json</code></pre>
     <footer class="footer">
       <div class="wrap footer-inner">
         <div>
-          <strong>Nexora</strong> — 分散型 Git Forge · NP/1 · AGPL-3.0-or-later
+          <strong>NEXORA</strong> — Together, Independently. · THE OPEN FORGE. · AGPL-3.0-or-later
         </div>
         <div class="footer-links">
           <a href="/docs/">Docs</a>

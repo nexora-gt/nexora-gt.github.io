@@ -3,6 +3,10 @@ title: ドキュメント
 description: Nexora のセットアップ、運用、リレーサーバー、連合プロトコル NP/1 のドキュメント。
 ---
 
+**NEXORA** — *Together, Independently.*
+**THE OPEN FORGE.**
+Independent instances. Connected developers. Open collaboration.
+
 Nexora は、誰でも自分のインスタンスを持てる軽量な分散型 Git Forge です。このドキュメントでは、Nexora 本体と Nexora Relay を「とりあえず動かす」ところから、公開・運用・バックアップまでを扱います。
 
 ## はじめての方

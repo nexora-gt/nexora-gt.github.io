@@ -1,4 +1,7 @@
-# Nexora Official Site
+# NEXORA Official Site
+
+**Together, Independently.** — THE OPEN FORGE.
+Independent instances. Connected developers. Open collaboration.
 
 Nexora の公式ランディングページとドキュメントサイトです。Astro + Starlight の静的サイトとしてビルドし、GitHub Pages や Cloudflare Pages などに配信できます。
 
