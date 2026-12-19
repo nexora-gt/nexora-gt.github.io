@@ -177,9 +177,11 @@ curl -sS -X POST https://relay.example/relay/v1/instances/rotate-token \
   - CPU 負荷（システム使用率、リレープロセス使用率、コア数、goroutine 数）
   - RAM 負荷（使用量 / 合計 / 使用率、Go ヒープ）
   - ネットワーク送受信量（累計と毎秒レート）
-  - 参加サーバー一覧（オンライン状態、origin、名前、保留中リクエスト数、Last IP、最終接続時刻、登録日時）
+  - トンネル統計（総リクエスト数、プロキシ成功数、タイムアウト数、応答受信数）
+  - 参加サーバー一覧（オンライン状態、origin、名前、保留中リクエスト数、Last IP、最終接続時刻、登録日時、無効化状態）
+- 各サーバー行の **Disable / Enable** でインスタンスを一時停止・再開できます。無効化中のトークンは `403 instance_disabled`、宛先指定は `403 target_disabled` になります。**Remove** は登録を削除してトークンを即時失効させます。
+- 対応 API: `GET /relay/v1/admin/overview`、`PATCH /relay/v1/admin/instances/{id}`（`{"disabled":true|false}`）、`DELETE /relay/v1/admin/instances/{id}`。
 - 2 秒ごとに自動更新
-- JSON API: `GET /relay/v1/admin/overview`（同じ Bearer トークンが必要）
 
 `admin_token` が未設定の場合、`/relay/v1/admin/overview` は `503 admin_not_configured` を返します。
 
@@ -201,7 +203,6 @@ curl -sS -X POST https://relay.example/relay/v1/instances/rotate-token \
 | `GET` | `/relay/v1/admin/overview` | `admin_token` | テレメトリ・トンネル統計・インスタンス一覧 |
 | `PATCH` | `/relay/v1/admin/instances/{id}` | `admin_token` | インスタンスの無効化 / 有効化 |
 | `DELETE` | `/relay/v1/admin/instances/{id}` | `admin_token` | インスタンスの削除（トークン失効） |
-| `GET` | `/relay/v1/admin/overview` | `admin_token` | 管理用メトリクス JSON |
 
 ### セキュリティ境界
 
