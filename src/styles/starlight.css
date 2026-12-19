@@ -1,0 +1,52 @@
+:root {
+  --sl-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+  --sl-font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sl-color-accent-low: #0c2e2b;
+  --sl-color-accent: #2dd4bf;
+  --sl-color-accent-high: #99f6e4;
+  --sl-color-text-accent: #2dd4bf;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-bg: #070b14;
+  --sl-color-bg-nav: #080d1a;
+  --sl-color-bg-sidebar: #0a1020;
+  --sl-color-hairline: #1c2940;
+  --sl-color-hairline-light: #22304e;
+  --sl-color-text: #e6edf8;
+  --sl-color-text-accent: #2dd4bf;
+  --sl-color-white: #f8fafc;
+  --sl-color-gray-1: #e2e8f0;
+  --sl-color-gray-2: #cbd5e1;
+  --sl-color-gray-3: #94a3b8;
+  --sl-color-gray-4: #64748b;
+  --sl-color-gray-5: #334155;
+  --sl-color-gray-6: #1e293b;
+  --sl-color-black: #070b14;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ccfbf1;
+  --sl-color-accent: #0f766e;
+  --sl-color-accent-high: #134e4a;
+  --sl-color-text-accent: #0f766e;
+}
+
+.site-title {
+  letter-spacing: 0.01em;
+}
+
+.sl-markdown-content code:not(:where(.not-content *)) {
+  border-radius: 0.35rem;
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

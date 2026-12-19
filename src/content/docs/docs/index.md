@@ -1,0 +1,39 @@
+---
+title: ドキュメント
+description: Nexora のセットアップ、運用、リレーサーバー、連合プロトコル NP/1 のドキュメント。
+---
+
+Nexora は、誰でも自分のインスタンスを持てる軽量な分散型 Git Forge です。このドキュメントでは、Nexora 本体と Nexora Relay を「とりあえず動かす」ところから、公開・運用・バックアップまでを扱います。
+
+## はじめての方
+
+- [Nexora とは](/docs/overview/) — 特徴と構成、必要なもの
+- [クイックスタート](/docs/quickstart/) — Docker / ネイティブ / リレーを最短で起動
+
+## セットアップ
+
+- [Docker Compose で動かす](/docs/install-docker/) — `docker compose up` で Nexora + PostgreSQL を起動
+- [ネイティブに動かす](/docs/install-native/) — Go + Node.js + PostgreSQL で直接ビルドして起動
+- [リレーサーバーを建てる](/docs/relay/) — NAT 越しに連合するための `np-relay/1` サーバー
+- [Cloudflare Tunnel で公開する](/docs/cloudflare-tunnel/) — Nexora / リレーを Cloudflare Tunnel の背後に置く
+- [設定リファレンス](/docs/configuration/) — Nexora とリレーの全設定項目
+
+## 使う・運用する
+
+- [連合 (NP/1)](/docs/federation/) — 公開・プライベート連合の仕組みと制約
+- [セキュリティ](/docs/security/) — 署名・認可・秘密情報・レート制限
+- [バックアップと鍵の管理](/docs/operations/) — バックアップ、復元、鍵ローテーション、アップグレード
+- [トラブルシューティング](/docs/troubleshooting/) — 起動しない・つながらないときのチェックリスト
+
+## リファレンス
+
+- [アーキテクチャ](/docs/architecture/) — コンポーネントとリクエスト経路
+- [開発・コントリビュート](/docs/development/) — ビルド、テスト、リポジトリ構成
+
+## 設計上の前提
+
+- プロトコルは **NP/1 のみ**です。ActivityPub / ForgeFed との互換レイヤーは提供しません。
+- 連合はローカルの自律性を侵しません。リモート Actor に付与できる権限は **Read / Write まで**で、Owner と Admin は常にローカルです。
+- パスワード・セッショントークン・秘密鍵・メールアドレスなどの秘密情報は、リモートインスタンスへ公開しません。
+- **真正性（送信元の真正性）と認可（操作の許可）は別々に検証**されます。署名が有効でも、その操作が許可されるとは限りません。
+- Nexora 本体とリレーは **AGPL-3.0-or-later** で公開されています。

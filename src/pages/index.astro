@@ -1,0 +1,339 @@
+---
+import '../styles/landing.css';
+import logo from '../assets/logo.svg';
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nexora — 分散型 Git Forge</title>
+    <meta
+      name="description"
+      content="Nexora は軽量で分散型の Git Forge。自インスタンスの自律性を守ったまま、NP/1 でリポジトリ・Issue・PR を連合します。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="Nexora — 分散型 Git Forge" />
+    <meta
+      property="og:description"
+      content="自インスタンスの自律性を守りながら、NP/1 でつながる Git ホスティング。"
+    />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Nexora ホーム">
+          <img src={logo.src} alt="" width="32" height="32" />
+          <span>Nexora</span>
+        </a>
+        <nav class="nav" aria-label="メインナビゲーション">
+          <a href="#features">特徴</a>
+          <a href="#architecture">構成</a>
+          <a href="#start">はじめる</a>
+          <a href="/docs/">ドキュメント</a>
+          <a class="nav-cta" href="/docs/quickstart/">クイックスタート</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="hero" aria-labelledby="hero-title">
+          <div>
+            <span class="eyebrow">Nexora Protocol · NP/1</span>
+            <h1 id="hero-title">Git を、<br />自分の手に。</h1>
+            <p class="lead">
+              Nexora は軽量で分散型の <strong>Git Forge</strong>。
+              個人でも組織でも自分のインスタンスを持ち、
+              <strong>自インスタンスの自律性を連合に譲ることなく</strong>、
+              リポジトリ・Issue・Pull Request を仲間のインスタンスとつなげます。
+            </p>
+            <div class="buttons">
+              <a class="btn primary" href="/docs/quickstart/">クイックスタート</a>
+              <a class="btn ghost" href="/docs/">ドキュメントを読む</a>
+            </div>
+            <div class="facts">
+              <span><i class="dot"></i>単一 Go バイナリ</span>
+              <span><i class="dot"></i>PostgreSQL + Git CLI</span>
+              <span><i class="dot"></i>AGPL-3.0-or-later</span>
+              <span><i class="dot"></i>ActivityPub 非対応・NP/1 専用</span>
+            </div>
+          </div>
+
+          <div class="terminal-card" aria-label="クイックスタートコマンド">
+            <div class="terminal-head">
+              <div class="terminal-tabs" role="tablist" aria-label="起動方法">
+                <button class="tab-btn" role="tab" aria-selected="true" data-pane="pane-nexora">
+                  Nexora (Docker)
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-pane="pane-native">
+                  Nexora (ネイティブ)
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-pane="pane-relay">
+                  Relay
+                </button>
+              </div>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-pane active" id="pane-nexora">
+                <div class="cmd-block">
+                  <div class="cmd-label">
+                    <span>Nexora-Public で実行</span>
+                    <button class="copy-btn" type="button" data-copy="cmd-nexora-docker">コピー</button>
+                  </div>
+                  <pre id="cmd-nexora-docker"><code>docker compose up --build -d</code></pre>
+                </div>
+                <p class="terminal-note">
+                  PostgreSQL ごと起動します。<code>http://localhost:8080</code> を開き、
+                  最初のアカウントを登録するとそのユーザーがインスタンス管理者になります。
+                </p>
+              </div>
+              <div class="terminal-pane" id="pane-native">
+                <div class="cmd-block">
+                  <div class="cmd-label">
+                    <span>PostgreSQL を用意して実行</span>
+                    <button class="copy-btn" type="button" data-copy="cmd-nexora-native">コピー</button>
+                  </div>
+                  <pre id="cmd-nexora-native"><code>./scripts/quickstart.sh
+# Windows PowerShell
+.\scripts\quickstart.ps1</code></pre>
+                </div>
+                <p class="terminal-note">
+                  フロントエンドと Go バイナリをビルドし、既存の PostgreSQL に接続して起動します。
+                  接続先は <code>NEXORA_DATABASE_URL</code> で変更できます。
+                </p>
+              </div>
+              <div class="terminal-pane" id="pane-relay">
+                <div class="cmd-block">
+                  <div class="cmd-label">
+                    <span>Nexora-relay-public で実行</span>
+                    <button class="copy-btn" type="button" data-copy="cmd-relay">コピー</button>
+                  </div>
+                  <pre id="cmd-relay"><code>./scripts/quickstart.sh
+# または
+go run ./cmd/nexora-relay --config configs/relay.example.json</code></pre>
+                </div>
+                <p class="terminal-note">
+                  <code>http://localhost:19090/healthz</code> で確認できます。
+                  詳細は<a href="/docs/relay/">リレーサーバーの建て方</a>へ。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" aria-labelledby="features-title">
+          <div class="section-head">
+            <span class="eyebrow">Design</span>
+            <h2 id="features-title">中央集権に依存しない、けれど安全に。</h2>
+            <p>
+              Nexora は「連合してもローカルの自律性を失わない」ことを最優先に設計されています。
+              真正性（送信元の真正性）と認可（操作の許可）は、常に別々に検証されます。
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">⛨</span>
+              <h3>ローカル自律性</h3>
+              <p>
+                ユーザー・リポジトリ・権限・データは自分のインスタンスが所有します。
+                リモートに付与できるのは Read / Write まで。Owner と Admin は常にローカルです。
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">✎</span>
+              <h3>Ed25519 署名と認可の分離</h3>
+              <p>
+                NP/1 はインスタンス鍵とアクター鍵の Ed25519 署名、nonce によるリプレイ防止、
+                HTTPS 必須の SSRF 対策を備えます。署名の成功は権限を意味しません。
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">◆</span>
+              <h3>Private Federation</h3>
+              <p>
+                プライベートリポジトリは明示的なグラントを持つ相手にだけ配信。
+                TTL キャッシュ、剥奪時のパージ確認、短命の Git バンドルケイパビリティに対応します。
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">⇄</span>
+              <h3>PR とコミットの固定</h3>
+              <p>
+                Direct Branch と Fork を統一モデルで扱い、ターゲット側が base/head を隠し ref に固定。
+                ソースリポジトリが削除されても PR の状態と差分を維持します。
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">⇌</span>
+              <h3>リレーで NAT 越しに連合</h3>
+              <p>
+                軽量な Nexora Relay（np-relay/1）が、公開ポートを持たないインスタンス間の
+                リクエストを長いポーリングでトンネルします。署名はエンドツーエンドのままです。
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">☁</span>
+              <h3>Cloudflare Tunnel 対応</h3>
+              <p>
+                リバースプロキシや Cloudflare Tunnel の背後でも、実クライアント IP の解決、
+                キャッシュバイパス、タイムアウト制御が正しく動くように設計されています。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="architecture" aria-labelledby="arch-title">
+          <div class="section-head">
+            <span class="eyebrow">Architecture</span>
+            <h2 id="arch-title">シンプルな構成で、必要な機能をすべて。</h2>
+            <p>
+              Nexora 本体は Go バイナリ + PostgreSQL + Git CLI。
+              リレーはデータベース不要の単一バイナリです。
+            </p>
+          </div>
+          <div class="arch" aria-label="Nexora の構成図">
+            <div class="arch-col">
+              <div class="arch-box">
+                <strong>Nexora インスタンス A</strong>
+                <span>Web UI / REST API / Git Smart HTTP / SSH</span>
+              </div>
+              <div class="arch-box">
+                <strong>PostgreSQL</strong>
+                <span>メタデータ・権限・Outbox / Inbox・監査ログ</span>
+              </div>
+              <div class="arch-box">
+                <strong>Git リポジトリ</strong>
+                <span>bare repo + 隠し PR ref + LFS オブジェクト</span>
+              </div>
+            </div>
+            <div class="arch-link" aria-hidden="true">
+              <span class="arch-line"></span>
+              <span>HTTPS · NP/1 署名</span>
+              <span class="arch-line"></span>
+              <span>またはリレー経由</span>
+            </div>
+            <div class="arch-col">
+              <div class="arch-box">
+                <strong>Nexora インスタンス B</strong>
+                <span>別ドメイン・別管理者の独立インスタンス</span>
+              </div>
+              <div class="arch-box">
+                <strong>Nexora Relay</strong>
+                <span>np-relay/1 · 長いポーリング · 認証トークン管理</span>
+              </div>
+              <div class="arch-box">
+                <strong>ブラウザ / Git クライアント</strong>
+                <span>Clone・Push・Issue・PR・レビュー</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="start" aria-labelledby="start-title">
+          <div class="section-head">
+            <span class="eyebrow">Get started</span>
+            <h2 id="start-title">3 分で動かして、つないでみる。</h2>
+            <p>用途に合わせて、Docker・ネイティブ・リレーの好きな方法から始められます。</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step-num">01 · DOCKER</div>
+              <h3>Nexora を起動する</h3>
+              <p>
+                <code>docker compose up --build -d</code> だけで、PostgreSQL を含む一式が立ち上がります。
+              </p>
+              <a href="/docs/install-docker/">Docker Compose で動かす →</a>
+            </article>
+            <article class="step">
+              <div class="step-num">02 · NATIVE</div>
+              <h3>自分の環境でビルドする</h3>
+              <p>
+                Go・Node.js・Git・PostgreSQL があれば、クイックスタートスクリプトで数コマンドで起動できます。
+              </p>
+              <a href="/docs/install-native/">ネイティブに動かす →</a>
+            </article>
+            <article class="step">
+              <div class="step-num">03 · RELAY</div>
+              <h3>リレーを建てる／つなぐ</h3>
+              <p>
+                公開ポートのないインスタンス同士を、Nexora Relay で接続。Cloudflare Tunnel での公開も可能です。
+              </p>
+              <a href="/docs/relay/">リレーサーバーを建てる →</a>
+            </article>
+          </div>
+        </section>
+
+        <section aria-label="ドキュメントへの案内">
+          <div class="cta">
+            <div>
+              <h2>セットアップから運用まで。</h2>
+              <p>
+                クイックスタート、設定リファレンス、Cloudflare Tunnel、バックアップ、トラブルシューティングを
+                公式ドキュメントでまとめています。
+              </p>
+            </div>
+            <div class="buttons" style="margin-bottom:0">
+              <a class="btn primary" href="/docs/">ドキュメントを開く</a>
+              <a class="btn ghost" href="/docs/configuration/">設定リファレンス</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong>Nexora</strong> — 分散型 Git Forge · NP/1 · AGPL-3.0-or-later
+        </div>
+        <div class="footer-links">
+          <a href="/docs/">Docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/relay/">Relay</a>
+          <a href="/docs/security/">Security</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
+      const panes = Array.from(document.querySelectorAll<HTMLElement>('.terminal-pane'));
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => {
+          for (const other of tabs) {
+            other.setAttribute('aria-selected', String(other === tab));
+          }
+          const target = tab.dataset.pane;
+          for (const pane of panes) {
+            pane.classList.toggle('active', pane.id === target);
+          }
+        });
+      }
+
+      for (const button of Array.from(document.querySelectorAll<HTMLButtonElement>('.copy-btn'))) {
+        button.addEventListener('click', async () => {
+          const source = document.getElementById(button.dataset.copy || '');
+          if (!source) return;
+          const text = source.textContent || '';
+          try {
+            await navigator.clipboard.writeText(text.trim());
+            const original = button.textContent;
+            button.textContent = 'コピー済み';
+            setTimeout(() => {
+              button.textContent = original;
+            }, 1400);
+          } catch {
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(source);
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+// Nexora Official Site / Documentation.
+// Set `site` to the final public origin and add public/CNAME when using a
+// custom domain.
+export default defineConfig({
+  site: 'https://nexora-gt.github.io',
+  trailingSlash: 'always',
+  integrations: [
+    starlight({
+      title: 'Nexora',
+      description:
+        '分散型 Git Forge — 自インスタンスの自律性を守りながら、NP/1 でリポジトリ・Issue・PR を連合する。',
+      logo: {
+        src: './src/assets/logo.svg',
+        alt: 'Nexora',
+      },
+      favicon: '/favicon.svg',
+      defaultLocale: 'root',
+      locales: {
+        root: { label: '日本語', lang: 'ja' },
+      },
+      customCss: ['./src/styles/starlight.css'],
+      sidebar: [
+        {
+          label: 'はじめに',
+          items: [
+            { label: 'ドキュメント概要', slug: 'docs' },
+            { label: 'Nexora とは', slug: 'docs/overview' },
+            { label: 'クイックスタート', slug: 'docs/quickstart' },
+          ],
+        },
+        {
+          label: 'セットアップ',
+          items: [
+            { label: 'Docker Compose で動かす', slug: 'docs/install-docker' },
+            { label: 'ネイティブに動かす', slug: 'docs/install-native' },
+            { label: 'リレーサーバーを建てる', slug: 'docs/relay' },
+            { label: 'Cloudflare Tunnel で公開する', slug: 'docs/cloudflare-tunnel' },
+            { label: '設定リファレンス', slug: 'docs/configuration' },
+          ],
+        },
+        {
+          label: '使う・運用する',
+          items: [
+            { label: '連合 (NP/1)', slug: 'docs/federation' },
+            { label: 'セキュリティ', slug: 'docs/security' },
+            { label: 'バックアップと鍵の管理', slug: 'docs/operations' },
+            { label: 'トラブルシューティング', slug: 'docs/troubleshooting' },
+          ],
+        },
+        {
+          label: 'リファレンス',
+          items: [
+            { label: 'アーキテクチャ', slug: 'docs/architecture' },
+            { label: '開発・コントリビュート', slug: 'docs/development' },
+          ],
+        },
+      ],
+    }),
+  ],
+});
