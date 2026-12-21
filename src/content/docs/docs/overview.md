@@ -62,6 +62,17 @@ Docker と `make` は必須ではありません。
 - **アカウント**: Argon2id、セッション + CSRF、スコープ付き PAT、パスキー、TOTP、メール確認、パスワードリセット
 - **連合 / 運用**: NP/1（公開・プライベート連合、グラント、鍵ローテーション）、Nexora Relay（np-relay/1）、管理コンソール、監査ログ、Cloudflare Tunnel 対応
 
+## Nexora が標準で提供しないもの
+
+Nexora は既存の forge をすべて置き換える製品ではありません。現時点の対応範囲は次のとおりです。
+
+- データベースは **PostgreSQL 18+ のみ**（SQLite バックエンドなし）
+- 連合は **NP/1 のみ**（ActivityPub / ForgeFed とのブリッジなし）
+- **内蔵 CI/CD ランナー、GitHub Actions 互換、パッケージ / コンテナレジストリなし**。外部 CI とは Webhooks と Commit Status API で連携
+- GitHub / Gitea 専用のインポータなし。Git 履歴は `git` で移行可能
+
+得意な用途と併用パターンは[立ち位置と使いどころ](/docs/positioning/)、移行手順は[GitHub / Gitea から移行・インポートする](/docs/import/)、外部 CI との連携は[CI/CD と外部連携](/docs/ci-cd/)を参照してください。
+
 ## 最初に知っておくべき前提
 
 - **`external_url` は公開オリジンに固定**してください。Actor URI、リポジトリ URI、インスタンス鍵 ID、WebAuthn の RP ID、clone URL はすべて `external_url` から作られます。後から変更すると既存データと鍵の整合性が壊れます。
@@ -73,7 +84,11 @@ Docker と `make` は必須ではありません。
 
 ## 次に読む
 
+- [Nexora の立ち位置と使いどころ](/docs/positioning/)
 - [クイックスタート](/docs/quickstart/)
 - [Docker Compose で動かす](/docs/install-docker/)
 - [ネイティブに動かす](/docs/install-native/)
 - [リレーサーバーを建てる](/docs/relay/)
+- [GitHub / Gitea から移行・インポートする](/docs/import/)
+- [CI/CD と外部連携（Webhook / Commit Status）](/docs/ci-cd/)
+- [性能とサイジング](/docs/performance/)

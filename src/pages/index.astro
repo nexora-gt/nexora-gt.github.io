@@ -31,6 +31,7 @@ import logo from '../assets/logo.svg';
         <nav class="nav" aria-label="メインナビゲーション">
           <a href="#features">特徴</a>
           <a href="#architecture">構成</a>
+          <a href="#positioning">立ち位置</a>
           <a href="#start">はじめる</a>
           <a href="#official">公式サービス</a>
           <a href="/docs/">ドキュメント</a>
@@ -250,6 +251,46 @@ go run ./cmd/nexora-relay --config configs/relay.example.json</code></pre>
           </div>
         </section>
 
+        <section id="positioning" aria-labelledby="positioning-title">
+          <div class="section-head">
+            <span class="eyebrow">Positioning</span>
+            <h2 id="positioning-title">すべてを置き換える必要はない。</h2>
+            <p>
+              Nexora は GitHub / GitLab / Forgejo の全機能を置き換える製品ではありません。
+              リポジトリの所有と連合に使い、CI や公開ミラーは既存の仕組みと組み合わせられます。
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">⌂</span>
+              <h3>自宅・社内の正本リポジトリ</h3>
+              <p>
+                リポジトリと権限を自分のインスタンスに置き、
+                外部 CI には Webhook と Commit Status で結果だけを報告させます。
+                <a href="/docs/ci-cd/">CI/CD と外部連携 →</a>
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">⇄</span>
+              <h3>既存サービスと併用する</h3>
+              <p>
+                公開ミラーや CI はそのまま。Git 履歴は clone / push で移行でき、
+                Issues / PR などは必要に応じて REST API で移します。
+                <a href="/docs/import/">移行ガイド →</a>
+              </p>
+            </article>
+            <article class="card">
+              <span class="card-icon" aria-hidden="true">!</span>
+              <h3>できないことは明記する</h3>
+              <p>
+                データベースは PostgreSQL のみで SQLite 非対応。内蔵 CI ランナー、GitHub Actions 互換、
+                コンテナレジストリはありません。得意な領域を
+                <a href="/docs/positioning/">立ち位置と使いどころ</a>にまとめています。
+              </p>
+            </article>
+          </div>
+        </section>
+
         <section id="start" aria-labelledby="start-title">
           <div class="section-head">
             <span class="eyebrow">Get started</span>
@@ -346,6 +387,9 @@ go run ./cmd/nexora-relay --config configs/relay.example.json</code></pre>
           <a href="/docs/">Docs</a>
           <a href="/docs/quickstart/">Quickstart</a>
           <a href="/docs/relay/">Relay</a>
+          <a href="/docs/import/">Import</a>
+          <a href="/docs/ci-cd/">CI/CD</a>
+          <a href="/docs/performance/">Performance</a>
           <a href="/docs/security/">Security</a>
         </div>
       </div>

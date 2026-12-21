@@ -19,7 +19,9 @@ Nexora は、誰でも自分のインスタンスを持てる軽量な分散型 
 ## はじめての方
 
 - [Nexora とは](/docs/overview/) — 特徴と構成、必要なもの
+- [Nexora の立ち位置と使いどころ](/docs/positioning/) — 得意な領域、標準で提供しないもの（SQLite 非対応、内蔵 CI ランナーなし）、既存サービスとの併用
 - [クイックスタート](/docs/quickstart/) — Docker / ネイティブ / リレーを最短で起動
+- [GitHub / Gitea から移行・インポートする](/docs/import/) — Git 履歴・branch / tag・LFS の移行手順と制約
 
 ## セットアップ
 
@@ -32,7 +34,9 @@ Nexora は、誰でも自分のインスタンスを持てる軽量な分散型 
 ## 使う・運用する
 
 - [連合 (NP/1)](/docs/federation/) — 公開・プライベート連合の仕組みと制約
-- [セキュリティ](/docs/security/) — 署名・認可・秘密情報・レート制限
+- [セキュリティ](/docs/security/) — 署名・認可・脅威モデル・秘密情報・レート制限・検証可能性
+- [CI/CD と外部連携（Webhook / Commit Status）](/docs/ci-cd/) — 内蔵ランナーなしで外部 CI と連携する方法
+- [性能とサイジング](/docs/performance/) — アイドル時の実測例、小規模 VPS の目安、容量特性、計測スクリプト
 - [バックアップと鍵の管理](/docs/operations/) — バックアップ、復元、鍵ローテーション、アップグレード
 - [トラブルシューティング](/docs/troubleshooting/) — 起動しない・つながらないときのチェックリスト
 

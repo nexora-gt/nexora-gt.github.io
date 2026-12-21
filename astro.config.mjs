@@ -28,7 +28,9 @@ export default defineConfig({
           items: [
             { label: 'ドキュメント概要', slug: 'docs' },
             { label: 'Nexora とは', slug: 'docs/overview' },
+            { label: '立ち位置と使いどころ', slug: 'docs/positioning' },
             { label: 'クイックスタート', slug: 'docs/quickstart' },
+            { label: 'GitHub / Gitea から移行', slug: 'docs/import' },
           ],
         },
         {
@@ -46,6 +48,8 @@ export default defineConfig({
           items: [
             { label: '連合 (NP/1)', slug: 'docs/federation' },
             { label: 'セキュリティ', slug: 'docs/security' },
+            { label: 'CI/CD と外部連携', slug: 'docs/ci-cd' },
+            { label: '性能とサイジング', slug: 'docs/performance' },
             { label: 'バックアップと鍵の管理', slug: 'docs/operations' },
             { label: 'トラブルシューティング', slug: 'docs/troubleshooting' },
           ],
